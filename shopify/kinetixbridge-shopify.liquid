@@ -1,0 +1,18 @@
+{% comment %}
+  KinetixBridge Open-Audit Web Push & Unsold Ad-Gap Snippet (v1.3.3)
+  Step 1: Serve canonical https://kinetixbridge.com/sw.js (SHA-256: e14274dbabdd18aa31735621f45e99b613cd845400320f5175cf799e9a730591) via Shopify App Proxy at /apps/push-sw/sw.js (or /sw.js on headless storefronts).
+  Step 2: Paste inside layout/theme.liquid before </head> and replace pub_YOUR_PUBLIC_SITE_KEY.
+  Reproducible Build Manifest: https://kinetixbridge.com/release-manifest.json | GitHub: https://github.com/Trispheronex/kinetixbridge-web-push
+{% endcomment %}
+<script
+  src="https://kinetixbridge.com/sdk-v1.3.3.js"
+  integrity="sha384-E/y5R2j6zGnYpvqoFv15WvTZsyToJcNGv/XoS7YZrL854bFLkDz4LR0AKpAyMG1S"
+  crossorigin="anonymous"
+  data-site-key="pub_YOUR_PUBLIC_SITE_KEY"
+  data-sw-path="/apps/push-sw/sw.js"
+  data-auto-prompt="true"
+  async>
+</script>
+
+{% comment %} Optional unsold ad-gap fallback container {% endcomment %}
+<div data-ad-gap-slot="shopify-main-slot"></div>

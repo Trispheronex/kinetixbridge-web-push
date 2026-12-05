@@ -1,0 +1,14 @@
+name: Verify Live KinetixBridge SRI & Canonical Worker
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+jobs:
+  audit-live-production:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Open Cryptographic & Static Security Suite Against Live Edge
+        run: python3 verify.py --origin https://kinetixbridge.com
