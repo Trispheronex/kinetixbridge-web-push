@@ -1,29 +1,30 @@
-# KinetixBridge — Open-Auditable W3C VAPID Web Push & Unsold Ad-Gap SDK (v1.3.5)
+# KinetixBridge — Open-Auditable W3C VAPID Web Push & Unsold Ad-Gap SDK (v1.3.6)
 
 [![Verify Live KinetixBridge SRI & Canonical Worker](https://github.com/Trispheronex/kinetixbridge-web-push/actions/workflows/verify-live-release.yml/badge.svg)](https://github.com/Trispheronex/kinetixbridge-web-push/actions/workflows/verify-live-release.yml)
 
 Official open-source client SDK, canonical notification-only Service Worker (`/sw.js`), GPLv2 WordPress/WooCommerce plugin, and Shopify App Proxy connector for [KinetixBridge](https://kinetixbridge.com).
 
-## One-Command Uncached Bare-URL & GitHub Tag Parity Verification
+## One-Command Uncached Bare-URL, Acorn ESTree AST & GitHub Tag Parity Verification
 
-Verify live Cloudflare edge bare URLs, HTTP `Cache-Control: no-store` headers, V8/AST call-site security, `POST` `Sec-GPC` opt-out persistence, 7-vector hostile redirect blocking, and raw byte equality against immutable tag `v1.3.5`:
+Verify live Cloudflare edge bare URLs, HTTP `Cache-Control: no-store` headers, ECMAScript 2022 ESTree AST (`acorn`) call-site security, `POST` `Sec-GPC` + CMP server enforcement, 8-vector hostile redirect blocking, and raw byte equality against immutable tag `v1.3.6`:
 
 ```bash
 curl -fsSL https://kinetixbridge.com/verify.sh | sh
 ```
 
-## Verified v1.3.5 Cryptographic Digests (Tag `v1.3.5`)
+## Verified v1.3.6 Cryptographic Digests (Tag `v1.3.6`)
 
-* `sdk/sdk-v1.3.5.js` — SHA-256: `28f45fc7e4e66a349a8644552e8d7ce1f379be5ae1375cb29c9fdfe113b2a245` | W3C SRI: `sha384-vHCgI2dSrj0XAH6cBfsubOwvmSXatqSBpjwmFy9rA0ebR5P5idiY7IJARD1A+JlU`
-* `sdk/sw.js` & `shopify/sw.js` (`/apps/push-sw/sw.js`) — SHA-256: `27735363296d0d91dd31458686c0f5acc49ba498b871e209144aa6696b8f30e9` (notification-only: `install`, `activate`, `push`, backslash/userinfo-hardened HTTPS `notificationclick` — zero `fetch` handler, zero `importScripts`)
-* `wordpress-plugin/kinetixbridge-push.php` — SHA-256: `95753bc88cabb01b8dc894360e5a21539439e04516f7414ff00f3020a20284b3`
-* `wordpress-plugin/kinetixbridge-push.zip` — SHA-256: `77757909d1777d486931549c7f139664c38a9ba977b9bc64ccfb4b69cfc382d5`
-* `shopify/kinetixbridge-push.liquid` — SHA-256: `86147c040fa468c342e5211b2df05a9a4b54261a1f03b7032b005d44c88ee020`
+* `sdk/sdk-v1.3.6.js` — SHA-256: `eef644807ed891bef545a32775b186e7d6e8c4877029b3b6c4dcbde635a8db0a` | W3C SRI: `sha384-+WPbItuaIxteyJnOfWDqPjQr+gLnCXCwfYw2tpQw4NTyyA7/MMhKP9tu66uPBMaq`
+* `sdk/sw.js` & `shopify/sw.js` (`/apps/push-sw/sw.js`) — SHA-256: `8415854231fd105d4f3c140b206ef60018a799e87a17df9e3096497ac2bfdff6` (notification-only: `install`, `activate`, `push`, enumerated HTTPS `notificationclick` — zero `fetch` handler, zero `importScripts`)
+* `wordpress-plugin/kinetixbridge-push.php` — SHA-256: `2d8d90b2f766a7775a883f89aa1b31470c80b18741984139a2f7559cbf13ef55`
+* `wordpress-plugin/kinetixbridge-push.zip` — SHA-256: `6f44a15f1af73bf5398903d9846edfd5678d58d342da87986c95d41052d8a1ed`
+* `shopify/kinetixbridge-push.liquid` — SHA-256: `618efa71e09eda6c63235cd3a164833c9fbee2e1df91d2e1f262c85cf3d458b9`
 
-## Documentation & Binding Legal Framework
+## Documentation, Live Attestation & Binding Legal Framework
 
-* Live WebCrypto Verifier & Call-Site AST Audit: https://kinetixbridge.com/security
+* Live Machine-Readable Security & Header Attestation: https://kinetixbridge.com/audit-attestation.json
+* Live WebCrypto Verifier & Acorn ESTree AST Audit: https://kinetixbridge.com/security
 * Developer Setup Guide: https://kinetixbridge.com/docs
-* GDPR / CCPA / Sec-GPC Policy & Sub-Processor Register (`v2026.12-R2`): https://kinetixbridge.com/privacy
+* GDPR / CCPA / Sec-GPC Policy & Sub-Processor Register (`v2026.12-R3`): https://kinetixbridge.com/privacy
 * GDPR Article 28(3)(a)–(h) Data Processing Addendum: https://kinetixbridge.com/dpa
 * Terms of Service & 70% Net Revenue-Share Schedule: https://kinetixbridge.com/terms

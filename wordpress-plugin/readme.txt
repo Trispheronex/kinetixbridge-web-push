@@ -4,7 +4,7 @@ Tags: web-push, push-notifications, vapid, woocommerce, monetization
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.3.5
+Stable tag: 1.3.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,15 +14,15 @@ Open-auditable W3C VAPID Web Push & unsold ad-gap recovery with SHA-384 Subresou
 
 KinetixBridge connects your WordPress or WooCommerce site to standard W3C VAPID Web Push and optional unsold ad-slot recovery without opaque script injectors or fetch-intercepting Service Workers.
 
-* **W3C Subresource Integrity Pinned:** Enforces `sha384-vHCgI2dSrj0XAH6cBfsubOwvmSXatqSBpjwmFy9rA0ebR5P5idiY7IJARD1A+JlU` on `sdk-v1.3.5.js`.
-* **Notification-Only `/sw.js`:** Contains only `install`, `activate`, `push`, and HTTPS-validated `notificationclick` listeners (zero `fetch` handler, zero `importScripts`).
-* **Privacy & Global Privacy Control (`Sec-GPC`):** Honors `navigator.globalPrivacyControl`, persistent server-side opt-out sync, optional `sessionStorage` ephemeral mode, and EU ePrivacy CMP consent gating with full withdrawal cleanup.
+* **W3C Subresource Integrity Pinned:** Enforces `sha384-+WPbItuaIxteyJnOfWDqPjQr+gLnCXCwfYw2tpQw4NTyyA7/MMhKP9tu66uPBMaq` on `sdk-v1.3.6.js`.
+* **Notification-Only `/sw.js`:** Contains only `install`, `activate`, `push`, and enumerated HTTPS-validated `notificationclick` listeners (zero `fetch` handler, zero `importScripts`, ESTree AST verified).
+* **Privacy & Global Privacy Control (`Sec-GPC`):** Honors `navigator.globalPrivacyControl`, durable server-side opt-out sync, optional `sessionStorage` ephemeral mode, and EU ePrivacy CMP consent gating with full withdrawal cleanup.
 
 == External services ==
 
 This plugin connects to the KinetixBridge first-party API (`https://kinetixbridge.com`) only after an administrator configures a Public Site Key in **Settings -> KinetixBridge Push**:
 
-1. `GET https://kinetixbridge.com/sdk-v1.3.5.js` - Loads the W3C SHA-384 SRI-pinned client SDK.
+1. `GET https://kinetixbridge.com/sdk-v1.3.6.js` - Loads the W3C SHA-384 SRI-pinned client SDK.
 2. `GET https://kinetixbridge.com/v1/public/config/{site_key}` - Retrieves public VAPID configuration for the configured site key.
 3. `POST https://kinetixbridge.com/v1/public/subscribe` - Sends the browser-generated W3C PushSubscription endpoint, P-256 `p256dh`/`auth` keys, and IANA timezone only when a visitor explicitly grants browser notification permission.
 4. `POST https://kinetixbridge.com/v1/public/gap-bid` - Requests a frequency-capped sponsor fallback creative when an unsold `[data-ad-gap-slot]` container remains empty (suppressed automatically when `Sec-GPC` or opt-out is active).
@@ -36,7 +36,6 @@ This plugin connects to the KinetixBridge first-party API (`https://kinetixbridg
 
 == Changelog ==
 
-= 1.3.5 =
-* Hardened `/sw.js` and SDK URL checks against backslash, userinfo, protocol-relative, and non-HTTPS vectors.
-* Added full CMP consent-withdrawal cleanup across localStorage, sessionStorage, memory tokens, PushManager, and server opt-out ledger.
-* Completed GDPR Article 28(3)(a)-(h) DPA and contractual 70% Net Revenue Share schedule references.
+= 1.3.6 =
+* Added real ECMAScript ESTree AST (`acorn`) verification, public `/audit-attestation.json` live telemetry, and enumerated `/v1/public/click/<id>` SW destination validation.
+* Enforced server-side CMP consent gating across both `/v1/public/subscribe` and `/v1/public/gap-bid` alongside durable opt-out/tombstone storage.

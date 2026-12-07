@@ -3,7 +3,7 @@
  * Plugin Name: KinetixBridge Web Push & Unsold Ad-Gap Recovery
  * Plugin URI: https://kinetixbridge.com/docs
  * Description: Open-auditable W3C VAPID Web Push and unsold ad-gap recovery with SHA-384 Subresource Integrity, canonical notification-only Service Worker, and GDPR/CCPA/GPC controls.
- * Version: 1.3.5
+ * Version: 1.3.6
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Trispheronex Engineering
@@ -17,14 +17,27 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'KINETIXBRIDGE_VERSION', '1.3.5' );
-define( 'KINETIXBRIDGE_SDK_URL', 'https://kinetixbridge.com/sdk-v1.3.5.js' );
-define( 'KINETIXBRIDGE_SDK_SRI', 'sha384-vHCgI2dSrj0XAH6cBfsubOwvmSXatqSBpjwmFy9rA0ebR5P5idiY7IJARD1A+JlU' );
-define( 'KINETIXBRIDGE_SW_SHA256', '27735363296d0d91dd31458686c0f5acc49ba498b871e209144aa6696b8f30e9' );
+define( 'KINETIXBRIDGE_VERSION', '1.3.6' );
+define( 'KINETIXBRIDGE_SDK_URL', 'https://kinetixbridge.com/sdk-v1.3.6.js' );
+define( 'KINETIXBRIDGE_SDK_SRI', 'sha384-+WPbItuaIxteyJnOfWDqPjQr+gLnCXCwfYw2tpQw4NTyyA7/MMhKP9tu66uPBMaq' );
+define( 'KINETIXBRIDGE_SW_SHA256', '8415854231fd105d4f3c140b206ef60018a799e87a17df9e3096497ac2bfdff6' );
 
 function kinetixbridge_canonical_sw_source() {
     return <<<'KBSW'
 'use strict';
+function isEnumeratedClickRoute(pathname, search) {
+  const prefix = '/v1/public/click/';
+  if (!pathname.startsWith(prefix) || pathname.length <= prefix.length || pathname.length > 96 || search !== '') {
+    return false;
+  }
+  for (let i = prefix.length; i < pathname.length; i++) {
+    const c = pathname.charCodeAt(i);
+    const ok = (c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || c === 45 || c === 95;
+    if (!ok) { return false; }
+  }
+  return true;
+}
+
 self.addEventListener('install', function () {
   self.skipWaiting();
 });
@@ -54,16 +67,18 @@ self.addEventListener('notificationclick', function (event) {
   const rawPath = (event.notification.data && event.notification.data.click_path) ? String(event.notification.data.click_path).trim() : '/';
   let safeTarget = self.location.origin + '/';
   try {
-    if (rawPath.indexOf('\\') === -1 && rawPath.indexOf('\0') === -1) {
+    if (rawPath.indexOf('\\') === -1 && rawPath.indexOf('\0') === -1 && rawPath.indexOf('/..') === -1) {
       if (rawPath.startsWith('/') && !rawPath.startsWith('//')) {
         const candidate = new URL(rawPath, self.location.origin);
-        if (candidate.protocol === 'https:' && candidate.origin === self.location.origin && candidate.username === '' && candidate.password === '') {
+        if (candidate.protocol === 'https:' && candidate.origin === self.location.origin && candidate.username === '' && candidate.password === '' && candidate.pathname.indexOf('/..') === -1) {
           safeTarget = candidate.href;
         }
       } else {
         const parsed = new URL(rawPath);
-        if (parsed.protocol === 'https:' && parsed.username === '' && parsed.password === '' && (parsed.origin === self.location.origin || (parsed.hostname === 'kinetixbridge.com' && parsed.pathname.startsWith('/v1/public/click/')))) {
-          safeTarget = parsed.href;
+        if (parsed.protocol === 'https:' && parsed.username === '' && parsed.password === '' && parsed.pathname.indexOf('/..') === -1) {
+          if (parsed.origin === self.location.origin || (parsed.hostname === 'kinetixbridge.com' && isEnumeratedClickRoute(parsed.pathname, parsed.search))) {
+            safeTarget = parsed.href;
+          }
         }
       }
     }

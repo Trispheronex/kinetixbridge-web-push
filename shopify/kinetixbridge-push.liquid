@@ -1,13 +1,13 @@
 {%- comment -%}
-  KinetixBridge Open-Audit Web Push & Unsold Ad-Gap Recovery Snippet v1.3.5
-  App Proxy Canonical Worker Route: /apps/push-sw/sw.js (SHA-256: 27735363296d0d91dd31458686c0f5acc49ba498b871e209144aa6696b8f30e9)
-  SDK W3C Subresource Integrity: sha384-vHCgI2dSrj0XAH6cBfsubOwvmSXatqSBpjwmFy9rA0ebR5P5idiY7IJARD1A+JlU
+  KinetixBridge Open-Audit Web Push & Unsold Ad-Gap Recovery Snippet v1.3.6
+  App Proxy Canonical Worker Route: /apps/push-sw/sw.js (SHA-256: 8415854231fd105d4f3c140b206ef60018a799e87a17df9e3096497ac2bfdff6)
+  SDK W3C Subresource Integrity: sha384-+WPbItuaIxteyJnOfWDqPjQr+gLnCXCwfYw2tpQw4NTyyA7/MMhKP9tu66uPBMaq
 {%- endcomment -%}
 {%- if settings.kinetixbridge_site_key != blank -%}
 <script
   async
-  src="https://kinetixbridge.com/sdk-v1.3.5.js"
-  integrity="sha384-vHCgI2dSrj0XAH6cBfsubOwvmSXatqSBpjwmFy9rA0ebR5P5idiY7IJARD1A+JlU"
+  src="https://kinetixbridge.com/sdk-v1.3.6.js"
+  integrity="sha384-+WPbItuaIxteyJnOfWDqPjQr+gLnCXCwfYw2tpQw4NTyyA7/MMhKP9tu66uPBMaq"
   crossorigin="anonymous"
   data-site-key="{{ settings.kinetixbridge_site_key | escape }}"
   data-mode="{{ settings.kinetixbridge_mode | default: 'push_prompt' | escape }}"

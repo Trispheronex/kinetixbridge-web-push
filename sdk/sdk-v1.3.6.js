@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var SDK_VERSION = '1.3.5';
+  var SDK_VERSION = '1.3.6';
   var scriptEl = document.currentScript || document.querySelector('script[data-site-key]');
   var SITE_KEY = scriptEl ? (scriptEl.getAttribute('data-site-key') || '').trim() : '';
   var rawOrigin = (scriptEl && scriptEl.getAttribute('data-api-origin')) ? scriptEl.getAttribute('data-api-origin').trim() : 'https://kinetixbridge.com';
@@ -124,14 +124,14 @@
   }
 
   function isSafeHttpsDestination(rawUrl) {
-    if (typeof rawUrl !== 'string' || rawUrl.indexOf('\\') !== -1 || rawUrl.indexOf('\0') !== -1) {
+    if (typeof rawUrl !== 'string' || rawUrl.indexOf('\\') !== -1 || rawUrl.indexOf('\0') !== -1 || rawUrl.indexOf('/..') !== -1) {
       return false;
     }
     try {
       var u = new URL(rawUrl, window.location.origin);
-      if (u.protocol !== 'https:' || u.username !== '' || u.password !== '') { return false; }
+      if (u.protocol !== 'https:' || u.username !== '' || u.password !== '' || u.pathname.indexOf('/..') !== -1) { return false; }
       if (u.origin === window.location.origin) { return true; }
-      if (u.hostname === 'kinetixbridge.com' && u.pathname.indexOf(PATH_CLICK_PREFIX) === 0) { return true; }
+      if (u.hostname === 'kinetixbridge.com' && u.pathname.indexOf(PATH_CLICK_PREFIX) === 0 && u.search === '') { return true; }
     } catch (_e) {}
     return false;
   }
@@ -222,6 +222,8 @@
           keys: subJson.keys || {},
           timezone: tz,
           visitor_hash: getOrCreateVisitorHash(),
+          consent_required: Boolean(CONSENT_REQUIRED),
+          consent_granted: Boolean(explicitConsent),
           gpc: isGpcActive() ? 1 : 0
         })
       });
