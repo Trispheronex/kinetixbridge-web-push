@@ -407,7 +407,7 @@ def main():
     hostile_vectors = [
         "//evil.example/phish",
         "/\\evil.example/phish",
-        "\\evil.example/phish",
+        r"\evil.example/phish",
         "http://kinetixbridge.com/downgrade",
         "javascript:alert(1)",
         "data:text/html,<h1>x</h1>",
@@ -431,11 +431,11 @@ def main():
 
     # [7/8] Legal & Contractual Completeness Assertions (/dpa Art. 28(3)(a)-(h) & /terms 70% Net Revenue Share)
     _, _, dpa_raw = http_request(f"{origin}/dpa", cache_bust=cb)
-    dpa_html = dpa_raw.decode("utf-8")
+    dpa_html = __import__("html").unescape(dpa_raw.decode("utf-8"))
     for art_clause in ("Article 28(3)(a)", "Article 28(3)(b)", "Article 28(3)(c)", "Article 28(3)(d)", "Article 28(3)(e)", "Article 28(3)(f)", "Article 28(3)(g)", "Article 28(3)(h)", "2021/914", "Tombstone"):
         assert art_clause in dpa_html, f"/dpa missing required contractual clause: {art_clause}"
     _, _, terms_raw = http_request(f"{origin}/terms", cache_bust=cb)
-    terms_html = terms_raw.decode("utf-8")
+    terms_html = __import__("html").unescape(terms_raw.decode("utf-8"))
     for term_clause in ("70%", "Net Monetized Ad-Gap Revenue", "3.5%", "Net-15", "$25.00 USD", "Audit & Reconciliation Rights"):
         assert term_clause in terms_html, f"/terms missing required commercial revenue-share clause: {term_clause}"
     print("[PASS 6/8] GDPR Article 28(3)(a)-(h) DPA, backup tombstone controls & contractual 70% Net Revenue Share Terms verified.")
