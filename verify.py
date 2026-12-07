@@ -299,7 +299,10 @@ def run_estree_acorn_audit(sdk_src: str, sw_src: str, require_estree: bool):
             f.write(sdk_src)
         with open(sw_f, "w", encoding="utf-8") as f:
             f.write(sw_src)
-        res = subprocess.run([node_bin, "-e", ESTREE_AUDIT_JS, sdk_f, sw_f], env=env, capture_output=True, text=True)
+        audit_f = os.path.join(td, "audit.js")
+        with open(audit_f, "w", encoding="utf-8") as f:
+            f.write(ESTREE_AUDIT_JS)
+        res = subprocess.run([node_bin, audit_f, sdk_f, sw_f], env=env, capture_output=True, text=True)
         assert res.returncode == 0, f"[FAIL] Acorn ESTree AST audit failed: {res.stderr or res.stdout}"
         return json.loads(res.stdout.strip())
 
@@ -486,7 +489,7 @@ def main():
         "javascript:alert(1)",
         "data:text/html,<h1>x</h1>",
         "https://kinetixbridge.com@evil.example/",
-        "https://kinetixbridge.com/docs/../../etc/passwd",
+        "https://kinetixbridge.com/v1/public/click/../../admin-probe",
     ]
     for vec in hostile_vectors:
         q = urllib.parse.quote(vec, safe="")
