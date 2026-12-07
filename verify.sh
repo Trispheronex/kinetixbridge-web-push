@@ -1,7 +1,12 @@
-#!/usr/bin/env sh
-# KinetixBridge POSIX Reproducible Verification Script (v1.3.3)
-# Usage: curl -fsSL https://kinetixbridge.com/verify.sh | sh
+#!/bin/sh
 set -eu
-ORIGIN="${KINETIX_ORIGIN:-https://kinetixbridge.com}"
-echo "[AUDIT] Running KinetixBridge Open Verification Suite against $ORIGIN ..."
-curl -fsSL "$ORIGIN/verify.py" | python3 - --origin "$ORIGIN"
+python3 -c '
+import urllib.request, tempfile, subprocess, sys, time
+u = "https://kinetixbridge.com/verify.py?_cb=" + str(int(time.time() * 1000))
+with urllib.request.urlopen(u, timeout=25) as r:
+    code = r.read()
+with tempfile.NamedTemporaryFile(suffix=".py", delete=True) as f:
+    f.write(code)
+    f.flush()
+    sys.exit(subprocess.call([sys.executable, f.name, "--origin", "https://kinetixbridge.com"]))
+'

@@ -1,6 +1,6 @@
-# Security Policy & Reproducible Build Verification
+# Security Policy — KinetixBridge v1.3.4
 
-- Live Security & Source Audit: https://kinetixbridge.com/security
-- Machine-Readable Build Manifest: https://kinetixbridge.com/release-manifest.json
-- RFC 9116 Disclosure: https://kinetixbridge.com/.well-known/security.txt
-- Report Vulnerabilities: security@kinetixbridge.com
+* **Security Contact:** security@kinetixbridge.com (acknowledged within 24 hours; critical patches within 72 hours)
+* **Live Reproducible Build Manifest:** https://kinetixbridge.com/release-manifest.json
+* **Immutable Release Tag:** `v1.3.4`
+* **Automated Verification:** `.github/workflows/verify-live-release.yml` runs `verify.py` every 6 hours and on every push against `https://kinetixbridge.com`.

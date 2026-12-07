@@ -1,0 +1,18 @@
+{%- comment -%}
+  KinetixBridge Open-Audit Web Push & Unsold Ad-Gap Recovery Snippet v1.3.4
+  App Proxy Canonical Worker Route: /apps/push-sw/sw.js (SHA-256: a5d3c1ecdf714b82715d73f9997461b79f6dd2f4fe496111a17a9f13a069feb0)
+  SDK W3C Subresource Integrity: sha384-oTWEn3FpyUg4SN4pCTupadqX0juTHpCO5dnO4O9V90pe+KrgPDnUA+cSpLdpswg4
+{%- endcomment -%}
+{%- if settings.kinetixbridge_site_key != blank -%}
+<script
+  async
+  src="https://kinetixbridge.com/sdk-v1.3.4.js"
+  integrity="sha384-oTWEn3FpyUg4SN4pCTupadqX0juTHpCO5dnO4O9V90pe+KrgPDnUA+cSpLdpswg4"
+  crossorigin="anonymous"
+  data-site-key="{{ settings.kinetixbridge_site_key | escape }}"
+  data-mode="{{ settings.kinetixbridge_mode | default: 'push_prompt' | escape }}"
+  data-sw-path="/apps/push-sw/sw.js"
+  data-ephemeral-session="{{ settings.kinetixbridge_ephemeral | default: false }}"
+  data-consent-required="{{ settings.kinetixbridge_consent_required | default: false }}"
+></script>
+{%- endif -%}
