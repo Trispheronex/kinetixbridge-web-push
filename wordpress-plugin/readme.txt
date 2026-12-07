@@ -15,7 +15,7 @@ Open-auditable W3C VAPID Web Push & unsold ad-gap recovery with SHA-384 Subresou
 KinetixBridge connects your WordPress or WooCommerce site to standard W3C VAPID Web Push and optional unsold ad-slot recovery without opaque script injectors or fetch-intercepting Service Workers.
 
 * **W3C Subresource Integrity Pinned:** Enforces `sha384-+WPbItuaIxteyJnOfWDqPjQr+gLnCXCwfYw2tpQw4NTyyA7/MMhKP9tu66uPBMaq` on `sdk-v1.3.6.js`.
-* **Notification-Only `/sw.js`:** Contains only `install`, `activate`, `push`, and enumerated HTTPS-validated `notificationclick` listeners (zero `fetch` handler, zero `importScripts`, ESTree AST verified).
+* **Notification-Only `/sw.js`:** Contains only `install`, `activate`, `push`, and enumerated HTTPS-validated `notificationclick` listeners (zero `fetch` handler, zero `importScripts`, Acorn ESTree AST verified).
 * **Privacy & Global Privacy Control (`Sec-GPC`):** Honors `navigator.globalPrivacyControl`, durable server-side opt-out sync, optional `sessionStorage` ephemeral mode, and EU ePrivacy CMP consent gating with full withdrawal cleanup.
 
 == External services ==
@@ -37,5 +37,5 @@ This plugin connects to the KinetixBridge first-party API (`https://kinetixbridg
 == Changelog ==
 
 = 1.3.6 =
-* Added real ECMAScript ESTree AST (`acorn`) verification, public `/audit-attestation.json` live telemetry, and enumerated `/v1/public/click/<id>` SW destination validation.
+* Added standards-compliant ECMAScript ESTree AST (`acorn`) verification, public `/audit-attestation.json` live telemetry, and enumerated `/v1/public/click/<id>` SW destination validation.
 * Enforced server-side CMP consent gating across both `/v1/public/subscribe` and `/v1/public/gap-bid` alongside durable opt-out/tombstone storage.

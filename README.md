@@ -17,7 +17,7 @@ curl -fsSL https://kinetixbridge.com/verify.sh | sh
 * `sdk/sdk-v1.3.6.js` — SHA-256: `eef644807ed891bef545a32775b186e7d6e8c4877029b3b6c4dcbde635a8db0a` | W3C SRI: `sha384-+WPbItuaIxteyJnOfWDqPjQr+gLnCXCwfYw2tpQw4NTyyA7/MMhKP9tu66uPBMaq`
 * `sdk/sw.js` & `shopify/sw.js` (`/apps/push-sw/sw.js`) — SHA-256: `8415854231fd105d4f3c140b206ef60018a799e87a17df9e3096497ac2bfdff6` (notification-only: `install`, `activate`, `push`, enumerated HTTPS `notificationclick` — zero `fetch` handler, zero `importScripts`)
 * `wordpress-plugin/kinetixbridge-push.php` — SHA-256: `2d8d90b2f766a7775a883f89aa1b31470c80b18741984139a2f7559cbf13ef55`
-* `wordpress-plugin/kinetixbridge-push.zip` — SHA-256: `6f44a15f1af73bf5398903d9846edfd5678d58d342da87986c95d41052d8a1ed`
+* `wordpress-plugin/kinetixbridge-push.zip` — SHA-256: `adc994a03f823ff7d1926382a589a01e4bbe60beed1810c16d0717da4cdefa5d`
 * `shopify/kinetixbridge-push.liquid` — SHA-256: `618efa71e09eda6c63235cd3a164833c9fbee2e1df91d2e1f262c85cf3d458b9`
 
 ## Documentation, Live Attestation & Binding Legal Framework

@@ -3,7 +3,7 @@
   "operator": "Trispheronex Engineering",
   "version": "1.3.6",
   "git_tag": "v1.3.6",
-  "released_at": "2026-12-07T06:20:00Z",
+  "released_at": "2026-12-07T07:10:00Z",
   "subprocessor_register_version": "v2026.12-R3",
   "repository": "https://github.com/Trispheronex/kinetixbridge-web-push",
   "ci_workflow": "https://github.com/Trispheronex/kinetixbridge-web-push/actions/workflows/verify-live-release.yml",
@@ -46,8 +46,8 @@
     "kinetixbridge-push.zip": {
       "url": "https://kinetixbridge.com/kinetixbridge-push.zip",
       "github_raw": "https://raw.githubusercontent.com/Trispheronex/kinetixbridge-web-push/v1.3.6/wordpress-plugin/kinetixbridge-push.zip",
-      "bytes": 5821,
-      "sha256": "6f44a15f1af73bf5398903d9846edfd5678d58d342da87986c95d41052d8a1ed"
+      "bytes": 5832,
+      "sha256": "adc994a03f823ff7d1926382a589a01e4bbe60beed1810c16d0717da4cdefa5d"
     },
     "kinetixbridge-push.liquid": {
       "url": "https://kinetixbridge.com/shopify/kinetixbridge-push.liquid",

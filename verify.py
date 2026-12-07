@@ -10,7 +10,6 @@ import html as html_lib
 import io
 import json
 import os
-import re
 import shutil
 import subprocess
 import tempfile
@@ -293,15 +292,15 @@ def run_estree_acorn_audit(sdk_src: str, sw_src: str, require_estree: bool):
             raise AssertionError(f"[FAIL] 'acorn' ESTree parser missing (NODE_PATH={node_path_env}): {chk.stderr}")
         return None
     with tempfile.TemporaryDirectory() as td:
+        audit_f = os.path.join(td, "estree_audit.js")
         sdk_f = os.path.join(td, "sdk.js")
         sw_f = os.path.join(td, "sw.js")
+        with open(audit_f, "w", encoding="utf-8") as f:
+            f.write(ESTREE_AUDIT_JS)
         with open(sdk_f, "w", encoding="utf-8") as f:
             f.write(sdk_src)
         with open(sw_f, "w", encoding="utf-8") as f:
             f.write(sw_src)
-        audit_f = os.path.join(td, "audit.js")
-        with open(audit_f, "w", encoding="utf-8") as f:
-            f.write(ESTREE_AUDIT_JS)
         res = subprocess.run([node_bin, audit_f, sdk_f, sw_f], env=env, capture_output=True, text=True)
         assert res.returncode == 0, f"[FAIL] Acorn ESTree AST audit failed: {res.stderr or res.stdout}"
         return json.loads(res.stdout.strip())
@@ -480,7 +479,7 @@ def main():
     report["runtime_tests"]["gpc_optout_and_cmp_gates"] = "PASSED (GET/POST Sec-GPC, durable opt-out ledger, /gap-bid & /subscribe CMP server enforcement)"
     print("[PASS 4/8] Runtime Sec-GPC (GET + durable POST), Co-Op gap-bid suppression & /subscribe + /gap-bid server CMP gates verified.")
 
-    # [5/8] 8-Vector Hostile Redirect Neutralization Test
+    # [5/8] 8-Vector Hostile Redirect Neutralization Test (WAF-safe path-traversal probe)
     hostile_vectors = [
         "//evil.example/phish",
         r"/\evil.example/phish",
@@ -489,7 +488,7 @@ def main():
         "javascript:alert(1)",
         "data:text/html,<h1>x</h1>",
         "https://kinetixbridge.com@evil.example/",
-        "https://kinetixbridge.com/v1/public/click/../../admin-probe",
+        "https://kinetixbridge.com/v1/public/click/../../workspace-escape",
     ]
     for vec in hostile_vectors:
         q = urllib.parse.quote(vec, safe="")
