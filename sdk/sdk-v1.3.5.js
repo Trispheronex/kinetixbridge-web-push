@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var SDK_VERSION = '1.3.4';
+  var SDK_VERSION = '1.3.5';
   var scriptEl = document.currentScript || document.querySelector('script[data-site-key]');
   var SITE_KEY = scriptEl ? (scriptEl.getAttribute('data-site-key') || '').trim() : '';
   var rawOrigin = (scriptEl && scriptEl.getAttribute('data-api-origin')) ? scriptEl.getAttribute('data-api-origin').trim() : 'https://kinetixbridge.com';
@@ -77,14 +77,21 @@
     return out;
   }
 
+  function purgeAllVisitorTokens() {
+    var local = typeof window.localStorage !== 'undefined' ? window.localStorage : null;
+    var session = typeof window.sessionStorage !== 'undefined' ? window.sessionStorage : null;
+    var existing = safeStorageGet(local, '_am_vhash_v1') || safeStorageGet(session, '_am_vhash_v1') || memoryToken;
+    safeStorageRemove(local, '_am_vhash_v1');
+    safeStorageRemove(session, '_am_vhash_v1');
+    memoryToken = null;
+    return isHex36(existing) ? existing : null;
+  }
+
   function getOrCreateVisitorHash() {
     var local = typeof window.localStorage !== 'undefined' ? window.localStorage : null;
     var session = typeof window.sessionStorage !== 'undefined' ? window.sessionStorage : null;
-    if (isOptedOut()) {
-      safeStorageRemove(local, '_am_vhash_v1');
-      return null;
-    }
-    if (CONSENT_REQUIRED && !explicitConsent) {
+    if (isOptedOut() || (CONSENT_REQUIRED && !explicitConsent)) {
+      purgeAllVisitorTokens();
       return null;
     }
     var targetStore = EPHEMERAL_MODE ? session : local;
@@ -117,21 +124,25 @@
   }
 
   function isSafeHttpsDestination(rawUrl) {
+    if (typeof rawUrl !== 'string' || rawUrl.indexOf('\\') !== -1 || rawUrl.indexOf('\0') !== -1) {
+      return false;
+    }
     try {
       var u = new URL(rawUrl, window.location.origin);
-      if (u.protocol !== 'https:') { return false; }
+      if (u.protocol !== 'https:' || u.username !== '' || u.password !== '') { return false; }
       if (u.origin === window.location.origin) { return true; }
       if (u.hostname === 'kinetixbridge.com' && u.pathname.indexOf(PATH_CLICK_PREFIX) === 0) { return true; }
     } catch (_e) {}
     return false;
   }
 
-  function syncServerOptOut(optOutBool) {
+  function syncServerOptOut(optOutBool, vhashOverride) {
     return fetch(API_ORIGIN + PATH_PRIVACY_OPTOUT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         site_key: SITE_KEY || 'global',
+        visitor_hash: vhashOverride || null,
         opt_out: Boolean(optOutBool),
         gpc: isGpcActive() ? 1 : 0
       })
@@ -142,25 +153,33 @@
     version: SDK_VERSION,
     optOutSaleShare: function () {
       var local = typeof window.localStorage !== 'undefined' ? window.localStorage : null;
-      var session = typeof window.sessionStorage !== 'undefined' ? window.sessionStorage : null;
-      safeStorageRemove(local, '_am_vhash_v1');
-      safeStorageRemove(session, '_am_vhash_v1');
+      var prev = purgeAllVisitorTokens();
       safeStorageSet(local, '_kb_ccpa_optout', '1');
-      memoryToken = null;
-      return syncServerOptOut(true);
+      return syncServerOptOut(true, prev);
     },
     optIn: function () {
       var local = typeof window.localStorage !== 'undefined' ? window.localStorage : null;
       safeStorageRemove(local, '_kb_ccpa_optout');
-      return syncServerOptOut(false);
+      return syncServerOptOut(false, null);
     },
     setConsent: function (granted) {
       explicitConsent = Boolean(granted);
       window.KinetixBridgeConsent = explicitConsent;
       if (!explicitConsent) {
-        var local = typeof window.localStorage !== 'undefined' ? window.localStorage : null;
-        safeStorageRemove(local, '_am_vhash_v1');
+        var prev = purgeAllVisitorTokens();
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistration(SW_PATH).then(function (reg) {
+            if (reg && reg.pushManager) {
+              return reg.pushManager.getSubscription().then(function (sub) {
+                return sub ? sub.unsubscribe() : false;
+              });
+            }
+            return false;
+          }).catch(function () {});
+        }
+        return syncServerOptOut(true, prev);
       }
+      return null;
     },
     getPrivacyStatus: function () {
       return {
@@ -228,6 +247,8 @@
             visitor_hash: vhash,
             slot_id: slot.getAttribute('data-ad-gap-slot') || 'default',
             elapsed_ms: AUCTION_TIMEOUT_MS,
+            consent_required: Boolean(CONSENT_REQUIRED),
+            consent_granted: Boolean(explicitConsent),
             gpc: isGpcActive() ? 1 : 0
           })
         }).then(function (r) { return r.ok ? r.json() : null; }).then(function (bid) {
@@ -241,6 +262,10 @@
         }).catch(function () {});
       });
     }, AUCTION_TIMEOUT_MS);
+  }
+
+  if (isGpcActive()) {
+    purgeAllVisitorTokens();
   }
 
   fetch(API_ORIGIN + PATH_CONFIG + encodeURIComponent(SITE_KEY), { method: 'GET' })

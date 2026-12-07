@@ -3,7 +3,7 @@
  * Plugin Name: KinetixBridge Web Push & Unsold Ad-Gap Recovery
  * Plugin URI: https://kinetixbridge.com/docs
  * Description: Open-auditable W3C VAPID Web Push and unsold ad-gap recovery with SHA-384 Subresource Integrity, canonical notification-only Service Worker, and GDPR/CCPA/GPC controls.
- * Version: 1.3.4
+ * Version: 1.3.5
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Trispheronex Engineering
@@ -17,10 +17,10 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'KINETIXBRIDGE_VERSION', '1.3.4' );
-define( 'KINETIXBRIDGE_SDK_URL', 'https://kinetixbridge.com/sdk-v1.3.4.js' );
-define( 'KINETIXBRIDGE_SDK_SRI', 'sha384-oTWEn3FpyUg4SN4pCTupadqX0juTHpCO5dnO4O9V90pe+KrgPDnUA+cSpLdpswg4' );
-define( 'KINETIXBRIDGE_SW_SHA256', 'a5d3c1ecdf714b82715d73f9997461b79f6dd2f4fe496111a17a9f13a069feb0' );
+define( 'KINETIXBRIDGE_VERSION', '1.3.5' );
+define( 'KINETIXBRIDGE_SDK_URL', 'https://kinetixbridge.com/sdk-v1.3.5.js' );
+define( 'KINETIXBRIDGE_SDK_SRI', 'sha384-vHCgI2dSrj0XAH6cBfsubOwvmSXatqSBpjwmFy9rA0ebR5P5idiY7IJARD1A+JlU' );
+define( 'KINETIXBRIDGE_SW_SHA256', '27735363296d0d91dd31458686c0f5acc49ba498b871e209144aa6696b8f30e9' );
 
 function kinetixbridge_canonical_sw_source() {
     return <<<'KBSW'
@@ -43,7 +43,7 @@ self.addEventListener('push', function (event) {
   const title = String(payload.title || 'Notification').slice(0, 120);
   const options = {
     body: String(payload.body || '').slice(0, 240),
-    icon: (typeof payload.icon === 'string' && payload.icon.startsWith('https://')) ? payload.icon : undefined,
+    icon: (typeof payload.icon === 'string' && payload.icon.startsWith('https://') && payload.icon.indexOf('\\') === -1) ? payload.icon : undefined,
     data: { click_path: typeof payload.click_path === 'string' ? payload.click_path : '/' }
   };
   event.waitUntil(self.registration.showNotification(title, options));
@@ -51,18 +51,20 @@ self.addEventListener('push', function (event) {
 
 self.addEventListener('notificationclick', function (event) {
   event.notification.close();
-  const rawPath = (event.notification.data && event.notification.data.click_path) ? String(event.notification.data.click_path) : '/';
+  const rawPath = (event.notification.data && event.notification.data.click_path) ? String(event.notification.data.click_path).trim() : '/';
   let safeTarget = self.location.origin + '/';
   try {
-    if (rawPath.startsWith('/') && !rawPath.startsWith('//')) {
-      const candidate = new URL(rawPath, self.location.origin);
-      if (candidate.protocol === 'https:' && candidate.origin === self.location.origin) {
-        safeTarget = candidate.href;
-      }
-    } else {
-      const parsed = new URL(rawPath);
-      if (parsed.protocol === 'https:' && (parsed.origin === self.location.origin || (parsed.hostname === 'kinetixbridge.com' && parsed.pathname.startsWith('/v1/public/click/')))) {
-        safeTarget = parsed.href;
+    if (rawPath.indexOf('\\') === -1 && rawPath.indexOf('\0') === -1) {
+      if (rawPath.startsWith('/') && !rawPath.startsWith('//')) {
+        const candidate = new URL(rawPath, self.location.origin);
+        if (candidate.protocol === 'https:' && candidate.origin === self.location.origin && candidate.username === '' && candidate.password === '') {
+          safeTarget = candidate.href;
+        }
+      } else {
+        const parsed = new URL(rawPath);
+        if (parsed.protocol === 'https:' && parsed.username === '' && parsed.password === '' && (parsed.origin === self.location.origin || (parsed.hostname === 'kinetixbridge.com' && parsed.pathname.startsWith('/v1/public/click/')))) {
+          safeTarget = parsed.href;
+        }
       }
     }
   } catch (_err) {

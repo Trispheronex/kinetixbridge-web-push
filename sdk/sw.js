@@ -17,7 +17,7 @@ self.addEventListener('push', function (event) {
   const title = String(payload.title || 'Notification').slice(0, 120);
   const options = {
     body: String(payload.body || '').slice(0, 240),
-    icon: (typeof payload.icon === 'string' && payload.icon.startsWith('https://')) ? payload.icon : undefined,
+    icon: (typeof payload.icon === 'string' && payload.icon.startsWith('https://') && payload.icon.indexOf('\\') === -1) ? payload.icon : undefined,
     data: { click_path: typeof payload.click_path === 'string' ? payload.click_path : '/' }
   };
   event.waitUntil(self.registration.showNotification(title, options));
@@ -25,18 +25,20 @@ self.addEventListener('push', function (event) {
 
 self.addEventListener('notificationclick', function (event) {
   event.notification.close();
-  const rawPath = (event.notification.data && event.notification.data.click_path) ? String(event.notification.data.click_path) : '/';
+  const rawPath = (event.notification.data && event.notification.data.click_path) ? String(event.notification.data.click_path).trim() : '/';
   let safeTarget = self.location.origin + '/';
   try {
-    if (rawPath.startsWith('/') && !rawPath.startsWith('//')) {
-      const candidate = new URL(rawPath, self.location.origin);
-      if (candidate.protocol === 'https:' && candidate.origin === self.location.origin) {
-        safeTarget = candidate.href;
-      }
-    } else {
-      const parsed = new URL(rawPath);
-      if (parsed.protocol === 'https:' && (parsed.origin === self.location.origin || (parsed.hostname === 'kinetixbridge.com' && parsed.pathname.startsWith('/v1/public/click/')))) {
-        safeTarget = parsed.href;
+    if (rawPath.indexOf('\\') === -1 && rawPath.indexOf('\0') === -1) {
+      if (rawPath.startsWith('/') && !rawPath.startsWith('//')) {
+        const candidate = new URL(rawPath, self.location.origin);
+        if (candidate.protocol === 'https:' && candidate.origin === self.location.origin && candidate.username === '' && candidate.password === '') {
+          safeTarget = candidate.href;
+        }
+      } else {
+        const parsed = new URL(rawPath);
+        if (parsed.protocol === 'https:' && parsed.username === '' && parsed.password === '' && (parsed.origin === self.location.origin || (parsed.hostname === 'kinetixbridge.com' && parsed.pathname.startsWith('/v1/public/click/')))) {
+          safeTarget = parsed.href;
+        }
       }
     }
   } catch (_err) {

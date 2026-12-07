@@ -1,10 +1,12 @@
 {
   "product": "KinetixBridge Open-Audit Web Push & Unsold Ad-Gap SDK",
   "operator": "Trispheronex Engineering",
-  "version": "1.3.4",
-  "git_tag": "v1.3.4",
-  "released_at": "2026-12-07T03:45:00Z",
+  "version": "1.3.5",
+  "git_tag": "v1.3.5",
+  "released_at": "2026-12-07T04:30:00Z",
+  "subprocessor_register_version": "v2026.12-R2",
   "repository": "https://github.com/Trispheronex/kinetixbridge-web-push",
+  "ci_workflow": "https://github.com/Trispheronex/kinetixbridge-web-push/actions/workflows/verify-live-release.yml",
   "network_endpoints": [
     "/v1/public/click/",
     "/v1/public/config/",
@@ -19,37 +21,37 @@
     "notificationclick"
   ],
   "artifacts": {
-    "sdk-v1.3.4.js": {
-      "url": "https://kinetixbridge.com/sdk-v1.3.4.js",
-      "github_raw": "https://raw.githubusercontent.com/Trispheronex/kinetixbridge-web-push/v1.3.4/sdk/sdk-v1.3.4.js",
-      "bytes": 9248,
-      "sha256": "2af6d9053887bab8a75c0846e78bf6ae67111393b771acad3620cad9589a6135",
-      "sri_sha384": "sha384-oTWEn3FpyUg4SN4pCTupadqX0juTHpCO5dnO4O9V90pe+KrgPDnUA+cSpLdpswg4"
+    "sdk-v1.3.5.js": {
+      "url": "https://kinetixbridge.com/sdk-v1.3.5.js",
+      "github_raw": "https://raw.githubusercontent.com/Trispheronex/kinetixbridge-web-push/v1.3.5/sdk/sdk-v1.3.5.js",
+      "bytes": 10307,
+      "sha256": "28f45fc7e4e66a349a8644552e8d7ce1f379be5ae1375cb29c9fdfe113b2a245",
+      "sri_sha384": "sha384-vHCgI2dSrj0XAH6cBfsubOwvmSXatqSBpjwmFy9rA0ebR5P5idiY7IJARD1A+JlU"
     },
     "sw.js": {
       "url": "https://kinetixbridge.com/sw.js",
       "shopify_proxy_url": "https://kinetixbridge.com/apps/push-sw/sw.js",
-      "github_raw": "https://raw.githubusercontent.com/Trispheronex/kinetixbridge-web-push/v1.3.4/sdk/sw.js",
-      "bytes": 1796,
-      "sha256": "a5d3c1ecdf714b82715d73f9997461b79f6dd2f4fe496111a17a9f13a069feb0"
+      "github_raw": "https://raw.githubusercontent.com/Trispheronex/kinetixbridge-web-push/v1.3.5/sdk/sw.js",
+      "bytes": 2050,
+      "sha256": "27735363296d0d91dd31458686c0f5acc49ba498b871e209144aa6696b8f30e9"
     },
     "kinetixbridge-push.php": {
       "url": "https://kinetixbridge.com/wordpress-plugin/kinetixbridge-push.php",
-      "github_raw": "https://raw.githubusercontent.com/Trispheronex/kinetixbridge-web-push/v1.3.4/wordpress-plugin/kinetixbridge-push.php",
-      "bytes": 8146,
-      "sha256": "395678751f4e4779cbc724ebbabf52c8756b59c693ff0eb1e62f189542f4d8fb"
+      "github_raw": "https://raw.githubusercontent.com/Trispheronex/kinetixbridge-web-push/v1.3.5/wordpress-plugin/kinetixbridge-push.php",
+      "bytes": 8400,
+      "sha256": "95753bc88cabb01b8dc894360e5a21539439e04516f7414ff00f3020a20284b3"
     },
     "kinetixbridge-push.zip": {
       "url": "https://kinetixbridge.com/kinetixbridge-push.zip",
-      "github_raw": "https://raw.githubusercontent.com/Trispheronex/kinetixbridge-web-push/v1.3.4/wordpress-plugin/kinetixbridge-push.zip",
-      "bytes": 5201,
-      "sha256": "85223c13368e03d9a8b6d480dce54312d37c658ba8cad6cc5d7cdfd497b3d176"
+      "github_raw": "https://raw.githubusercontent.com/Trispheronex/kinetixbridge-web-push/v1.3.5/wordpress-plugin/kinetixbridge-push.zip",
+      "bytes": 5403,
+      "sha256": "77757909d1777d486931549c7f139664c38a9ba977b9bc64ccfb4b69cfc382d5"
     },
     "kinetixbridge-push.liquid": {
       "url": "https://kinetixbridge.com/shopify/kinetixbridge-push.liquid",
-      "github_raw": "https://raw.githubusercontent.com/Trispheronex/kinetixbridge-web-push/v1.3.4/shopify/kinetixbridge-push.liquid",
+      "github_raw": "https://raw.githubusercontent.com/Trispheronex/kinetixbridge-web-push/v1.3.5/shopify/kinetixbridge-push.liquid",
       "bytes": 957,
-      "sha256": "90c9e35b762d943eba31624b2c06010e37597628c968e519fb04844800471b73"
+      "sha256": "86147c040fa468c342e5211b2df05a9a4b54261a1f03b7032b005d44c88ee020"
     }
   }
 }

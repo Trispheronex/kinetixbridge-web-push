@@ -10,5 +10,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run Open Cryptographic & Static Security Suite Against Live Edge
-        run: python3 verify.py --origin https://kinetixbridge.com
+      - name: Run Uncached Bare-URL Cryptographic, AST, GPC & Contractual Suite
+        run: python3 verify.py --origin https://kinetixbridge.com --markdown-summary "$GITHUB_STEP_SUMMARY" --json-out audit-evidence-v1.3.5.json
+      - name: Upload Signed CI Audit Evidence JSON
+        uses: actions/upload-artifact@v4
+        with:
+          name: kinetixbridge-v1.3.5-live-audit-evidence
+          path: audit-evidence-v1.3.5.json
+          retention-days: 90
