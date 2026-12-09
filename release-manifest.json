@@ -40,14 +40,14 @@
     "kinetixbridge-push.php": {
       "url": "https://kinetixbridge.com/wordpress-plugin/kinetixbridge-push.php",
       "github_raw": "https://raw.githubusercontent.com/Trispheronex/kinetixbridge-web-push/v1.3.6/wordpress-plugin/kinetixbridge-push.php",
-      "bytes": 9037,
-      "sha256": "2d8d90b2f766a7775a883f89aa1b31470c80b18741984139a2f7559cbf13ef55"
+      "bytes": 11290,
+      "sha256": "3643d6e12f9256e382ca3e841d76501b3fec5d258f92ee1a7eea16c58155f2e8"
     },
     "kinetixbridge-push.zip": {
       "url": "https://kinetixbridge.com/kinetixbridge-push.zip",
       "github_raw": "https://raw.githubusercontent.com/Trispheronex/kinetixbridge-web-push/v1.3.6/wordpress-plugin/kinetixbridge-push.zip",
-      "bytes": 5832,
-      "sha256": "adc994a03f823ff7d1926382a589a01e4bbe60beed1810c16d0717da4cdefa5d"
+      "bytes": 10113,
+      "sha256": "f2cf6f580a0cab042f86d0e3e225ca7c7825d60250e9cc20dabcb446ebcdbb54"
     },
     "kinetixbridge-push.liquid": {
       "url": "https://kinetixbridge.com/shopify/kinetixbridge-push.liquid",
